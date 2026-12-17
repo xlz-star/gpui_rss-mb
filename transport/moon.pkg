@@ -1,0 +1,22 @@
+import {
+  "xlz-star/feed",
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/http",
+  "moonbitlang/core/async/io",
+  "moonbitlang/core/env",
+  "moonbitlang/core/async/stdio",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/json",
+  "tonyfettes/url",
+}
+
+import {
+  "moonbitlang/core/async/socket",
+  "moonbitlang/core/compress/gzip",
+} for "wbtest"
+
+supported_targets = "native"
+
+options(
+  "allow-experimental-packages": [ "moonbitlang/core/compress/gzip" ],
+)

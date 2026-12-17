@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xlz-star/feed"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn parse(BytesView, source_url? : String) -> Array[Post] raise ParseError
+
+pub fn parse_string(String, source_url? : String) -> Array[Post] raise ParseError
+
+// Errors
+#derive(@debug.Debug)
+pub(all) suberror ParseError {
+  InvalidFeed(String)
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct Post {
+  id : String
+  title : String
+  link : String?
+  summary : String?
+  author : String?
+  published_at : String?
+}
+
+// Type aliases
+
+// Traits

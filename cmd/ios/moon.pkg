@@ -1,0 +1,9 @@
+import {
+  "local/gpui_rss/app",
+  "xlz-star/moonbow/ios" @host,
+  "xlz-star/moonbow/ui",
+}
+
+supported_targets = "native"
+
+pkgtype(kind: "executable")

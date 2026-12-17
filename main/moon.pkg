@@ -1,0 +1,11 @@
+import {
+  "local/gpui_rss/app",
+  "local/gpui_rss/transport",
+  "moonbitlang/core/env",
+  "xlz-star/moonbow/platform" @host,
+  "xlz-star/moonbow/ui",
+}
+
+supported_targets = "native"
+
+pkgtype(kind: "executable")

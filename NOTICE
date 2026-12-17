@@ -1,0 +1,37 @@
+GPUI RSS for MoonBit / Moonbow
+
+Adapted from Bobby Mannino’s GPUI RSS, revision 400cd7ba
+https://github.com/bobbymannino/gpui-rss/tree/400cd7ba
+Copyright (c) Year Bobby Mannino. The original MIT terms are in LICENSE.
+
+This edition rewrites the desktop workspace, source manager, post list and
+JSON storage in MoonBit. It adds compact navigation and manual refresh. Its
+HTTP worker and reusable feed package replace ureq and feed-rs. No upstream
+Rust implementation, bundled screenshot or other GPUI assets are included.
+
+The MIT components xlz-star/feed and justjavac/dialog are covered by
+LICENSE and LICENSE-dialog.
+
+Native package dependencies
+
+The following modules declare Apache-2.0. See LICENSES/Apache-2.0.
+
+  xlz-star/moonbow 0.6.0, including the GPUI Kit port (Longbridge)
+  Milky2018/xml 0.6.1, youyong5/feedlens 0.2.0, tonyfettes/url 0.3.5
+  moonbitlang/x 0.5.9, moonbitstack/moondate 0.2.1, moonbitstack/moonimage 0.2.1
+  Milky2018/css, moon_skrifa, moon_swash, moon_yazi, moon_zeno, svg,
+  wgpu_mbt, windowing
+  moonbit-community/clipboard, punycode, unicode, unicode-bidi, unicode-data,
+  unicode-idna, unicode-normalization, unicode-segmentation
+  moonbitstack/moonbase, mooncrypt, moonmd, moonrgba, moonzip
+
+MoonBit core, copyright 2025 International Digital Economy Academy, is
+licensed under Apache-2.0. See also LICENSES/core-NOTICE, css-NOTICE and
+svg-NOTICE for additional notices.
+
+Moonbow embeds Lucide and Feather icons (ISC and MIT) and Wuffs (MIT or
+Apache-2.0). See LICENSES/Lucide-Feather and LICENSES/Wuffs-MIT.
+bobzhang/codemirror-lang 0.1.1 uses MIT. See LICENSES/CodeMirror-MIT.
+Unicode data is covered by LICENSES/Unicode-3.0.
+Renderer portions derived from Flutter are covered by the BSD-3-Clause
+terms in LICENSES/Flutter.

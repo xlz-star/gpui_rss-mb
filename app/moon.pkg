@@ -1,0 +1,31 @@
+import {
+  "xlz-star/feed",
+  "local/gpui_rss/transport",
+  "moonbitlang/core/async",
+  "moonbitlang/core/env",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/json",
+  "moonbitlang/x/crypto",
+  "moonbitlang/x/fs",
+  "moonbitlang/x/path",
+  "moonbitstack/moondate",
+  "xlz-star/moonbow/kit",
+  "xlz-star/moonbow/icons",
+  "xlz-star/moonbow/process",
+  "xlz-star/moonbow/scene",
+  "xlz-star/moonbow/ui",
+  "xlz-star/moonbow/worker",
+}
+
+import {
+  "moonbitstack/moonimage/png",
+  "moonbitstack/moonimage/raster",
+  "xlz-star/moonbow/gpu",
+  "moonbitlang/core/async/fs" @async_fs,
+} for "wbtest"
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "replace.c" ],
+)

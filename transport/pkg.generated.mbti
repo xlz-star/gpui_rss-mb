@@ -1,0 +1,28 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "local/gpui_rss/transport"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "xlz-star/feed",
+}
+
+// Values
+pub fn article_url(String) -> String?
+
+pub async fn fetch_feeds() -> Unit
+
+pub fn subscription_url(String) -> String?
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum Reply {
+  Fetched(String, Array[@feed.Post])
+  Failed(String, String)
+}
+
+// Type aliases
+
+// Traits
