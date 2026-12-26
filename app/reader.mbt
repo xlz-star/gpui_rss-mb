@@ -25,7 +25,7 @@ priv struct Reader {
   mut form_error : String?
   mut action_error : String?
   mut generation : Int32
-  mut worker : @worker.Worker?
+  mut worker : @process.Child?
   failures : Map[String, String]
 }
 
@@ -79,7 +79,7 @@ fn install(
   window.set_root(app.new_entity(_ => @kit.Root::from_view(view)))
   window.on_closed(() => {
     if view.read(app).worker is Some(worker) {
-      worker.cancel()
+      worker.kill()
     }
     app.release(view)
   })
@@ -155,11 +155,24 @@ fn Reader::reindex(self : Reader) -> Unit {
 }
 
 ///|
+/// 抓取用的 `moonbitlang/core/async` 有自己的事件循环，不能放进 `@worker` 的处理函数，
+/// 所以用同一个可执行文件另起进程。
+fn spawn_fetcher(
+  urls : Array[String],
+) -> @process.Child raise @process.ProcessError {
+  let child = @process.spawn(@env.args()[0], ["--fetch-feeds"])
+  errdefer child.kill()
+  child.write_line(Json(urls).stringify())
+  child.close_stdin()
+  child
+}
+
+///|
 fn Reader::reload(self : Reader, cx : @ui.Context[Reader]) -> Unit {
   self.generation += 1
   let generation = self.generation
   if self.worker is Some(old) {
-    old.cancel()
+    old.kill()
   }
   self.worker = None
   self.failures.clear()
@@ -168,11 +181,15 @@ fn Reader::reload(self : Reader, cx : @ui.Context[Reader]) -> Unit {
   guard !self.library.sources.is_empty() else { return }
   let urls = self.library.sources.map(s => s.url)
   let replies : Map[String, @transport.Reply] = Map([])
-  let entity = cx.weak_entity()
-  let child = @worker.spawn(
-    cx.app(),
-    ["--fetch-feeds"],
-    Json(urls).stringify(),
+  let child = spawn_fetcher(urls) catch {
+    @process.ProcessError(message) => {
+      self.action_error = Some("Could not start refresh. \{message}")
+      return
+    }
+  }
+  cx.listen(child.stderr(), (_, line, _) => eprintln(@utf8.decode_lossy(line)))
+  cx.listen(
+    child.stdout(),
     (_, bytes, _) => {
       let reply : @transport.Reply = @json.from_json(
         @json.parse(@utf8.decode(bytes)),
@@ -183,20 +200,11 @@ fn Reader::reload(self : Reader, cx : @ui.Context[Reader]) -> Unit {
         Fetched(url, _) | Failed(url, _) => replies[url] = reply
       }
     },
-    on_finished=(code, app) => {
-      if entity.upgrade() is Some(view) {
-        view.update(app, (this, cx) => {
-          this.finish_refresh(generation, replies, code)
-          cx.notify()
-        })
-      }
+    on_finished=(this, code, cx) => {
+      this.finish_refresh(generation, replies, code)
+      cx.notify()
     },
-  ) catch {
-    @process.ProcessError(message) => {
-      self.action_error = Some("Could not start refresh. \{message}")
-      return
-    }
-  }
+  )
   self.worker = Some(child)
 }
 

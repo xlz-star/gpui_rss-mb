@@ -10,7 +10,7 @@ preferred_target = "native"
 
 import {
   "xlz-star/feed@0.1.0",
-  "xlz-star/moonbow@0.6.0",
+  "xlz-star/moonbow@0.13.0",
   "moonbitlang/x@0.5.9",
   "moonbitstack/moondate@0.2.1",
   "moonbitstack/moonimage@0.2.1",

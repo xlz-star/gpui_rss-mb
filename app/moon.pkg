@@ -14,7 +14,6 @@ import {
   "xlz-star/moonbow/process",
   "xlz-star/moonbow/scene",
   "xlz-star/moonbow/ui",
-  "xlz-star/moonbow/worker",
 }
 
 import {
